@@ -1,0 +1,75 @@
+# 复制为 config.toml 后修改。密钥可写成 "${环境变量名}"，不要把密钥提交到 Git。
+
+[general]
+timezone = "Asia/Shanghai"
+language = "zh-CN"
+# 回看 3 天可接住出版社延迟登记；本地 DOI 去重不会重复推送。
+lookback_days = 3
+max_candidates = 250
+batch_size = 20
+min_relevance = 7
+min_simplicity = 5
+min_interest = 6
+max_notifications = 8
+state_file = "data/state.json"
+profile_file = "data/research-profile.md"
+report_dir = "reports"
+# 关注期刊单独放在这个文件中，直接增删 [[journals]] 即可。
+journals_file = "journals.toml"
+
+[crossref]
+# 可选。填写后会使用 Crossref 的 polite pool；留空也可以运行。
+mailto = ""
+timeout_seconds = 30
+max_per_journal = 100
+
+[arxiv]
+enabled = true
+# 可按 arXiv category taxonomy 增删分类。
+categories = [
+  "cond-mat.mes-hall",
+  "cond-mat.str-el",
+  "cond-mat.mtrl-sci",
+  "cond-mat.quant-gas",
+  "physics.optics",
+  "quant-ph",
+]
+timeout_seconds = 30
+max_results = 100
+
+[opencode]
+command = "opencode"
+# 留空时使用 OpenCode 当前默认模型；也可填 "anthropic/claude-sonnet-4-5" 等。
+model = ""
+# 留空时使用 OpenCode 当前的默认主 Agent，兼容 oh-my-openagent 等配置。
+agent = ""
+timeout_seconds = 1800
+
+[notification]
+# 推荐：安卓安装 ntfy，Windows 在浏览器打开同一个主题并允许通知。
+enabled = false
+server = "https://ntfy.sh"
+# 请改成不可猜测的长主题名，例如 paper-scout-a81f3d9c...
+topic = ""
+# 自建 ntfy 或受保护主题可设置。留空即可。
+token = ""
+
+[calibration]
+# 最终最多展示的题目数，以及写入新阈值所需的最少有效回答数。
+sample_size = 24
+min_answers = 8
+# AI 先从更大的候选池评分；数值越大，筛选更充分，但时间和模型费用也越高。
+prescreen_pool_size = 60
+# 低于此相关性分数的论文不会展示给用户。
+min_prescreen_relevance = 3
+# 最终题目中 arXiv 的最大比例；0.25 表示最多四分之一。
+max_arxiv_fraction = 0.25
+# 每轮向前搜索的天数；题目不足时会继续搜索更早的一轮。
+search_window_days = 30
+# 最多向前搜索一年，并限制 AI 初筛总量，避免无限运行或意外消耗额度。
+max_search_days = 365
+max_prescreen_candidates = 240
+# 校准默认不搜索 arXiv；这不会影响每日论文推送中的 arXiv 来源。
+include_arxiv = false
+# 校准专用 AI 批次。较小的批次更不容易出现输出过长或 JSON 截断。
+batch_size = 4

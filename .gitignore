@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.runtime/
+config.toml
+journals.toml
+data/
+reports/
+.pytest_cache/
+github-release/

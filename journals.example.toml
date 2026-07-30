@@ -1,0 +1,96 @@
+# Daily Paper Scout 默认关注期刊
+#
+# 首次运行一键配置时，本文件会复制为 journals.toml。
+# 增加期刊：复制一个 [[journals]] 区块，修改 name 和 ISSN。
+# 暂停期刊：把 enabled 改为 false。
+# ISSN 可在期刊官网或 https://portal.issn.org/ 查询。
+
+[[journals]]
+name = "Nature"
+issn = "0028-0836"
+enabled = true
+
+[[journals]]
+name = "Science"
+issn = "0036-8075"
+enabled = true
+
+[[journals]]
+name = "Nature Physics"
+issn = "1745-2473"
+enabled = true
+
+[[journals]]
+name = "Nature Materials"
+issn = "1476-1122"
+enabled = true
+
+[[journals]]
+name = "Nature Nanotechnology"
+issn = "1748-3387"
+enabled = true
+
+[[journals]]
+name = "Nature Communications"
+issn = "2041-1723"
+enabled = true
+
+[[journals]]
+name = "Science Advances"
+issn = "2375-2548"
+enabled = true
+
+[[journals]]
+name = "Physical Review Letters"
+issn = "0031-9007"
+enabled = true
+
+[[journals]]
+name = "Physical Review A"
+issn = "2469-9926"
+enabled = true
+
+[[journals]]
+name = "Physical Review B"
+issn = "2469-9950"
+enabled = true
+
+[[journals]]
+name = "Physical Review C"
+issn = "2469-9985"
+enabled = true
+
+[[journals]]
+name = "Physical Review D"
+issn = "2470-0010"
+enabled = true
+
+[[journals]]
+name = "Physical Review E"
+issn = "2470-0045"
+enabled = true
+
+[[journals]]
+name = "Physical Review X"
+issn = "2160-3308"
+enabled = true
+
+[[journals]]
+name = "Physical Review Research"
+issn = "2643-1564"
+enabled = true
+
+[[journals]]
+name = "Physical Review Applied"
+issn = "2331-7019"
+enabled = true
+
+[[journals]]
+name = "Physical Review Materials"
+issn = "2475-9953"
+enabled = true
+
+[[journals]]
+name = "Physical Review Fluids"
+issn = "2469-990X"
+enabled = true
